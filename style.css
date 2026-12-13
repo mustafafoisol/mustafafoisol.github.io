@@ -135,3 +135,14 @@ p { margin: 0 0 12px; }
 .resource-list a, .material-row a { overflow-wrap: anywhere; }
 .action-list { margin: 0; padding-left: 18px; }
 .action-list li + li { margin-top: 8px; }
+.routine-table th:first-child { width: 29%; }
+.routine-table th:nth-child(2) { width: 41%; }
+.routine-source { margin-top: 12px; font-size: 14px; }
+@media (max-width: 620px) {
+  .routine-table { min-width: 0; font-size: 14px; }
+  .routine-table th, .routine-table td { padding: 10px 6px; }
+  .routine-table th:first-child { width: 28%; }
+  .routine-table th:nth-child(2) { width: 38%; }
+  .routine-table th:nth-child(3) { width: 20%; }
+  .routine-table th:nth-child(4) { width: 14%; }
+}

@@ -5,7 +5,7 @@ window.siteContent = {
     title: "IBA MBA Question Practice Platform"
   },
   teaching: {
-    title: "Fall 2026 · Software Engineering, Artificial Intelligence, and their labs",
+    title: "Fall 2026 · Software Engineering, Artificial Intelligence, their labs, and Biology for Engineers",
     url: "teaching.html#fall-2026"
   },
   learning: [

@@ -31,12 +31,53 @@
   document.title = `${course.title} · ${course.term} — Sheikh Mostofa Amir Foisol`;
   main.replaceChildren();
   main.append(element('h1', course.title));
+  main.append(element('p', [course.code, course.term].filter(Boolean).join(' · '), 'muted'));
+
+  if (usableUrl(course.materialsUrl)) {
+    const materials = element('p', '', 'course-materials');
+    materials.append(link('Course materials (Google Drive)', course.materialsUrl));
+    main.append(materials);
+  }
 
   const channel = course.channel || {};
   const channelName = ['Slack', 'Discord'].includes(channel.platform) ? `${channel.platform} channel` : 'Course channel';
   const channelLine = element('p', '', 'course-channel');
   channelLine.append(usableUrl(channel.url) ? link(channelName, channel.url) : element('span', `${channelName} link coming soon`, 'muted'));
   main.append(channelLine);
+
+  if (Array.isArray(course.routine) && course.routine.length) {
+    const routine = element('section', '', 'course-schedule');
+    const title = element('h2', 'Weekly routine');
+    title.id = 'routine-title';
+    routine.setAttribute('aria-labelledby', title.id);
+    routine.append(title, element('p', 'All times are Bangladesh time (UTC+6).', 'muted'));
+    const scroll = element('div', '', 'schedule-scroll');
+    scroll.tabIndex = 0;
+    scroll.setAttribute('role', 'region');
+    scroll.setAttribute('aria-label', 'Weekly routine; scroll horizontally on small screens');
+    const table = element('table', '', 'schedule-table routine-table');
+    table.setAttribute('aria-labelledby', title.id);
+    const head = element('thead');
+    const headers = element('tr');
+    ['Day', 'Time', 'Section', 'Room'].forEach((label) => {
+      const cell = element('th', label);
+      cell.scope = 'col';
+      headers.append(cell);
+    });
+    head.append(headers);
+    const body = element('tbody');
+    course.routine.forEach((meeting) => {
+      const row = element('tr');
+      [meeting.days, meeting.time, meeting.section, meeting.room].forEach((value) => row.append(element('td', value)));
+      body.append(row);
+    });
+    table.append(head, body);
+    scroll.append(table);
+    const source = element('p', '', 'routine-source');
+    source.append(link('View the full Fall 2026 routine (PDF)', 'routine_fall_2026.pdf'));
+    routine.append(scroll, source);
+    main.append(routine);
+  }
 
   const schedule = element('section', '', 'course-schedule');
   const scheduleTitle = element('h2', 'Schedule and materials');

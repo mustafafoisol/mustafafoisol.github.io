@@ -1,9 +1,34 @@
 # Updating Fall 2026 courses
 
-The Teaching page links to four course URLs. Each course page shows its title,
-one channel link, and a schedule table with Date, Lecture material, and Actions.
+The Teaching page links to five course URLs, including Biology for Engineers.
+Each course page shows its title, course code, term, one channel link, a weekly
+routine, and a schedule table with Date, Lecture material, and Actions.
 Edit each course independently in `courses.js`. Existing `schedule.html` links
 still display the same course content.
+
+## Weekly routine
+
+The `routine` entries in `courses.js` come from `routine_fall_2026.pdf`.
+Each entry has `days`, `time`, `section`, and `room`; times are Bangladesh time
+(UTC+6). Keep different sections in separate entries. For example:
+
+```js
+routine: [
+  { days: "Sunday, Wednesday", time: "1:51 PM - 3:10 PM", section: "L", room: "303" }
+]
+```
+
+The weekly routine is separate from dated lecture materials and reminders.
+The uploaded routine does not specify semester dates or individual lectures.
+Course-code mappings can be checked against the
+[UIU course plan](https://cse.uiu.ac.bd/ug-program/course-plan/).
+
+## Course materials folder
+
+Set a course's `materialsUrl` in `courses.js` to its Google Drive folder URL.
+The link appears directly below the course code and term, above the channel and
+weekly routine. AI Lab and Biology for Engineers have folders linked already.
+Omit `materialsUrl` when a course does not have a shared folder.
 
 ## Channel links
 
