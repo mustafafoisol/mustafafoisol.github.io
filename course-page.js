@@ -73,9 +73,7 @@
     });
     table.append(head, body);
     scroll.append(table);
-    const source = element('p', '', 'routine-source');
-    source.append(link('View the full Fall 2026 routine (PDF)', 'routine_fall_2026.pdf'));
-    routine.append(scroll, source);
+    routine.append(scroll);
     main.append(routine);
   }
 

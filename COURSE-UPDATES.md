@@ -8,7 +8,8 @@ still display the same course content.
 
 ## Weekly routine
 
-The `routine` entries in `courses.js` come from `routine_fall_2026.pdf`.
+The `routine` entries in `courses.js` come from the uploaded Fall 2026 routine.
+Keep the full routine PDF local; it is excluded from publishing.
 Each entry has `days`, `time`, `section`, and `room`; times are Bangladesh time
 (UTC+6). Keep different sections in separate entries. For example:
 
