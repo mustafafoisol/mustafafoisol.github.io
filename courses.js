@@ -5,6 +5,7 @@ window.courseContent = {
     title: "Software Engineering",
     code: "CSE 3421",
     term: "Fall 2026",
+    materialsUrl: "https://drive.google.com/drive/folders/1HQ-fqnfVhwDj9_z6TqvvYdhFEK_7_gnD?usp=drive_link",
     channel: { platform: "", url: "" },
     routine: [
       { days: "Saturday, Tuesday", time: "9:51 AM - 11:10 AM", section: "K", room: "329" },
