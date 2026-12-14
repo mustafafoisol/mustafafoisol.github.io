@@ -27,6 +27,7 @@ window.courseContent = {
     title: "Artificial Intelligence",
     code: "CSE 3811",
     term: "Fall 2026",
+    materialsUrl: "https://drive.google.com/drive/folders/1RVxzzO2Wk0wES4VpXObzVTzNV_nC9CAG?usp=drive_link",
     channel: { platform: "", url: "" },
     routine: [
       { days: "Saturday, Tuesday", time: "8:30 AM - 9:50 AM", section: "A", room: "403" }

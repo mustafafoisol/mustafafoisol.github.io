@@ -28,7 +28,7 @@ Course-code mappings can be checked against the
 
 Set a course's `materialsUrl` in `courses.js` to its Google Drive folder URL.
 The link appears directly below the course code and term, above the channel and
-weekly routine. Software Engineering, AI Lab, and Biology for Engineers have folders linked already.
+weekly routine. Software Engineering, Artificial Intelligence, AI Lab, and Biology for Engineers have folders linked already.
 Omit `materialsUrl` when a course does not have a shared folder.
 
 ## Channel links
